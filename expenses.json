@@ -1,0 +1,32 @@
+[
+  {
+    "amount": 189000.0,
+    "description": "milk_snack",
+    "category": "food",
+    "date": "2026-08-02"
+  },
+  {
+    "amount": 26610.0,
+    "description": "cetirizine",
+    "category": "pills",
+    "date": "2026-08-02"
+  },
+  {
+    "amount": 40000.0,
+    "description": "doughnut",
+    "category": "food",
+    "date": "2026-08-02"
+  },
+  {
+    "amount": 300000.0,
+    "description": "soy sauce",
+    "category": "food",
+    "date": "2026-08-02"
+  },
+  {
+    "amount": 20000.0,
+    "description": "water",
+    "category": "food",
+    "date": "2026-08-03"
+  }
+]
