@@ -41,6 +41,16 @@ def progress_bar(spent, total, width=20):
     bar = "#" * filled + "-" * (width - filled)
     print(f"[{bar}] {percent*100:.1f}% of budget used")
 
+def show_category_breakdown(expenses):
+    totals_by_category = {}
+    for e in expenses:
+        cat = e["category"]
+        totals_by_category[cat] = totals_by_category.get(cat, 0) + e["amount"]
+
+    print("\nSpending by category:")
+    for cat, amount in totals_by_category.items():
+        print(f"  {cat}: {amount}")
+
 def show_report():
     expenses = load_expenses()
     total_spent = sum(e["amount"] for e in expenses)
@@ -55,6 +65,7 @@ def show_report():
     print(f"Total spent: {total_spent}")
     print(f"Remaining: {remaining}")
     progress_bar(total_spent, budget["amount"])
+    show_category_breakdown(expenses)
 
 def main():
     while True:
