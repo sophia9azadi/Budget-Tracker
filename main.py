@@ -32,6 +32,15 @@ def add_expense():
     save_expenses(expenses)
     print("Expense saved!")
 
+def progress_bar(spent, total, width=20):
+    if total == 0:
+        percent = 0
+    else:
+        percent = min(spent / total, 1.0)
+    filled = int(width * percent)
+    bar = "#" * filled + "-" * (width - filled)
+    print(f"[{bar}] {percent*100:.1f}% of budget used")
+
 def show_report():
     expenses = load_expenses()
     total_spent = sum(e["amount"] for e in expenses)
@@ -45,6 +54,7 @@ def show_report():
     print(f"Total budget: {budget['amount']}")
     print(f"Total spent: {total_spent}")
     print(f"Remaining: {remaining}")
+    progress_bar(total_spent, budget["amount"])
 
 def main():
     while True:
